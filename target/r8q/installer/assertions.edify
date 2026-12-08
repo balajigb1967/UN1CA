@@ -1,0 +1,4 @@
+is_substring("G781BXX", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "G781BXXU9FWH1") && abort("E3003: This package requires Android 15/One UI 7 firmware.");
+is_substring("G781BZT", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "G781BZTU9FWH1") && abort("E3003: This package requires Android 15/One UI 7 firmware.");
+is_substring("G781U", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "G781UXXU9FWH1") && abort("E3003: This package requires Android 15/One UI 7 firmware.");
+is_substring("G780GXX", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "G780GXXU9FWH1") && abort("E3003: This package requires Android 15/One UI 7 firmware.");

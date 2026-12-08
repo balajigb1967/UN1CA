@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [dm1q, dm2q, dm3q, q5q]
+        target: [dm1q, dm2q, dm3q, q5q, r8q]
 
     steps:
       - name: Checkout repo
@@ -37,6 +37,14 @@ jobs:
         uses: rokibhasansagar/slimhub_actions@main
         with:
           retain: 'compiler_cmake'
+
+      - name: Set up Astral Kernel for r8q
+        if: matrix.target == 'r8q'
+        run: |
+          echo "Setting up Astral Kernel for r8q..."
+          # The kernel files will be downloaded from the release artifacts
+          # or we can use a prebuilt kernel from a known source
+          echo "Astral Kernel will be sourced from local build"
 
       - name: Set up build environment
         run: |

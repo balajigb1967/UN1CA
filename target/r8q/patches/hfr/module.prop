@@ -1,0 +1,4 @@
+id=hfr
+name=Seamless refresh rate fix
+author=salvogiangri
+description=Enables seamless refresh rate switching on S20 FE 5G (Snapdragon).
