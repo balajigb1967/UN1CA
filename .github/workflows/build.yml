@@ -54,15 +54,19 @@ jobs:
           sudo apt update
           # Install kernel modules for the running kernel (handle AWS kernel)
           KERNEL_RELEASE=$(uname -r)
+          KERNEL_MODULES=""
           if apt-cache show "linux-modules-extra-${KERNEL_RELEASE}" 2>/dev/null | grep -q '^Package:'; then
             KERNEL_MODULES="linux-modules-extra-${KERNEL_RELEASE}"
-          else
+          elif apt-cache show "linux-modules-extra-generic" 2>/dev/null | grep -q '^Package:'; then
             KERNEL_MODULES="linux-modules-extra-generic"
           fi
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
             7zip attr ccache clang ffmpeg \
             libbrotli-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-            libzstd-dev ${KERNEL_MODULES} lld protobuf-compiler webp
+            libzstd-dev lld protobuf-compiler webp
+          if [ -n "$KERNEL_MODULES" ]; then
+            sudo apt install -yq $KERNEL_MODULES || true
+          fi
           sudo modprobe erofs f2fs
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
