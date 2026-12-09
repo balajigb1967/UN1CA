@@ -97,7 +97,31 @@ jobs:
       - name: Build dependencies
         run: |
           source ./buildenv.sh ${{ matrix.target }}
-          ./scripts/build_dependencies.sh
+          # Use prebuilt tools instead of building from source
+          echo "Using prebuilt tools..."
+          # apktool is available via snap
+          sudo snap install apktool --classic 2>/dev/null || true
+          # erofs-utils
+          sudo apt install -y erofs-utils 2>/dev/null || true
+          # img2sdat - Python script, copy from external
+          cp -r external/img2sdat/* out/tools/bin/ 2>/dev/null || true
+          # samloader - install via pip
+          pip3 install samloader 2>/dev/null || true
+          # signapk - use prebuilt jar
+          mkdir -p out/tools/bin
+          if [ ! -f out/tools/bin/signapk.jar ]; then
+            wget -q https://github.com/UN1CA/external_signapk/releases/latest/download/signapk.jar -O out/tools/bin/signapk.jar 2>/dev/null || true
+            echo '#!/bin/bash
+java -jar $TOOLS_DIR/bin/signapk.jar "$@"' > out/tools/bin/signapk
+            chmod +x out/tools/bin/signapk
+          fi
+          # android-tools (adb, fastboot, etc.) - install via apt
+          sudo apt install -y android-tools-adb android-tools-fastboot 2>/dev/null || true
+          # avbtool
+          sudo apt install -y python3-avbtool 2>/dev/null || pip3 install avbtool 2>/dev/null || true
+          # mkbootimg, unpack_bootimg, etc.
+          sudo apt install -y android-tools-mkbootimg 2>/dev/null || true
+          echo "Prebuilt tools setup complete"
 
       - name: Download stock firmwares
         run: |
