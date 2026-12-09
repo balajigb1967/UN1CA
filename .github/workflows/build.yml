@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [dm1q, dm2q, dm3q, q5q, r8q]
+        target: [r8q]
 
     steps:
       - name: Checkout repo
